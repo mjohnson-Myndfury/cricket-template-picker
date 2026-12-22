@@ -168,6 +168,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
   .hero-collage,.grid4,.wall-grid,.flow-grid,.evo-strip{grid-template-columns:1fr}
   .lb-nav{width:40px;height:40px}
 }
+
+/* Role-Based Starter Templates (8 Live-App Inspired A2UI Layouts) */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filter-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font:700 13.5px "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.filter-pill:hover{border-color:var(--green);color:var(--green)}
+.filter-pill[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.role-card.is-hidden{display:none}
+.ref-link{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#D6EEF3;color:#004D5C;font:700 12px "Plus Jakarta Sans",Inter,sans-serif;text-decoration:none;border:1px solid #B7DCE4}
+.ref-link:hover{background:#015A6C;color:#fff;border-color:#015A6C}
+.a2ui-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.a2ui-tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#EEF3EA;color:#234A0B;font:700 11.5px Inter,sans-serif;border:1px solid #D5DCD1}
 </style>
 </head>
 <body>
@@ -179,6 +190,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
     <nav class="main" aria-label="Sections">
       <ul>
         <li><a href="#v3" class="rec-tab">v3 · Recommended</a></li>
+        <li><a href="#role-templates">8 Role Templates</a></li>
         <li><a href="#why">Why This Way</a></li>
         <li><a href="#v2">v2 · Scatter</a></li>
         <li><a href="#v1">v1 · Uniform &amp; Flows</a></li>
@@ -199,12 +211,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#v3">Start with v3 (Strongest) ↓</a>
+        <a class="btn btn-secondary" href="#role-templates">8 Live-App Role Templates ↓</a>
         <a class="btn btn-secondary" href="#why">Read Design Rationale</a>
         <a class="btn btn-secondary" href="https://mjohnson-myndfury.github.io/cricket-home-concepts/" target="_blank" rel="noopener">Open Cricket Home Concepts ↗</a>
       </div>
       <div class="meta">
         <span class="pill"><strong>Lead Pick:</strong> v3-2 Deep Ink Hero Scatter</span>
-        <span class="pill"><strong>18 Screens:</strong> v3 (5) · v2 (5) · v1 (5 + 3 Flows)</span>
+        <span class="pill"><strong>26 Screens:</strong> 8 Role Templates · v3 (5) · v2 (5) · v1 (5 + 3 Flows)</span>
         <span class="pill"><strong>Contrast:</strong> 0 WCAG AAA failures (7.40:1–7.83:1 min)</span>
         <span class="pill"><strong>Click any screen</strong> for full-res lightbox zoom</span>
       </div>
@@ -316,6 +329,215 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
           </div>
           <button class="shot-btn" data-lb-index="4" aria-label="Open v3-5 Cricket Deep Teal Editorial Scatter in lightbox">
             <img src="assets/wall-v3-5-deepteal-collage.webp" alt="v3-5 Cricket Deep Teal Editorial Scatter" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ROLE-BASED STARTER TEMPLATES (8 LIVE-APP INSPIRED A2UI LAYOUTS) -->
+  <section class="block" id="role-templates">
+    <div class="wrap">
+      <div class="eyebrow rec">★ Starter Template Library · Modeled on 8 Real Live Web Apps</div>
+      <h2>Role-Based Starter Templates (8 Built-Feature A2UI Layouts)</h2>
+      <p class="lead">
+        Each starter template adapts the proven layout geometry of a real, live web app pulled via <strong>Mobbin</strong> — rebuilt strictly from <strong>real, built Cricket features</strong> and <strong>one shared A2UI block stylesheet</strong> (zero per-page custom CSS, zero unbuilt social/gamification widgets, zero pricing, and <strong>0 WCAG AAA contrast failures</strong> across 551 text nodes).
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter role templates">
+        <button class="filter-pill" data-role-filter="all" aria-pressed="true">All (8)</button>
+        <button class="filter-pill" data-role-filter="light" aria-pressed="false">Light Mode (6)</button>
+        <button class="filter-pill" data-role-filter="dark" aria-pressed="false">Dark Mode (2)</button>
+        <button class="filter-pill" data-role-filter="leadership" aria-pressed="false">Leadership &amp; Product (2)</button>
+        <button class="filter-pill" data-role-filter="gtm" aria-pressed="false">Go-to-Market &amp; CS (2)</button>
+        <button class="filter-pill" data-role-filter="ops" aria-pressed="false">Ops, Support, Starter &amp; Governance (4)</button>
+      </div>
+
+      <div class="wall-grid" id="roleGrid">
+        <!-- 1. Executive / Founder Brief (Stripe) -->
+        <article class="wall-card role-card" data-theme="light" data-group="leadership">
+          <div class="wall-card-top">
+            <span class="wall-badge">Role 1 · Light</span>
+            <a class="ref-link" href="https://mobbin.com/screens/fc5d4bcd-1d9a-4cf1-b2f0-cdecac3a1abf" target="_blank" rel="noopener">Inspired by Stripe Dashboard ↗</a>
+          </div>
+          <div>
+            <h3>Executive / Founder Brief</h3>
+            <p>Adapts Stripe's clean "Today" metric-trend cards + right quick-action rail and 3-column summary footer into a high-level morning snapshot of active agent runs, workflows, and Company Brain syncs (7.83:1 AAA min).</p>
+            <div class="a2ui-tags">
+              <span class="a2ui-tag">PromptBar</span>
+              <span class="a2ui-tag">MetricRow</span>
+              <span class="a2ui-tag">AgentLauncherGrid</span>
+              <span class="a2ui-tag">ActivityFeed</span>
+              <span class="a2ui-tag">WorkflowList</span>
+              <span class="a2ui-tag">SavedFilesGrid</span>
+            </div>
+          </div>
+          <button class="shot-btn" data-lb-index="18" aria-label="Open Executive / Founder Brief (Inspired by Stripe Dashboard) in lightbox">
+            <img src="assets/role-1-executive-stripe.webp" alt="Executive / Founder Brief — Inspired by Stripe Dashboard" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <!-- 2. Client Solutions / CS Hub (Notion) -->
+        <article class="wall-card role-card" data-theme="light" data-group="gtm">
+          <div class="wall-card-top">
+            <span class="wall-badge">Role 2 · Light</span>
+            <a class="ref-link" href="https://mobbin.com/screens/f1c0cbe0-4db7-4edd-b7b6-581ebe9fedc9" target="_blank" rel="noopener">Inspired by Notion Workspace ↗</a>
+          </div>
+          <div>
+            <h3>Client Solutions / CS Hub</h3>
+            <p>Adapts Notion's editorial cover banner, account sidebar, and structured 2-column workspace into an onboarding hub with Client Kickoff launchers, active account routines, CS playbooks, and deliverables (7.83:1 AAA min).</p>
+            <div class="a2ui-tags">
+              <span class="a2ui-tag">HeroGreeting</span>
+              <span class="a2ui-tag">PromptBar</span>
+              <span class="a2ui-tag">AgentLauncherGrid</span>
+              <span class="a2ui-tag">WorkflowList</span>
+              <span class="a2ui-tag">KnowledgeShelf</span>
+              <span class="a2ui-tag">SavedFilesGrid</span>
+            </div>
+          </div>
+          <button class="shot-btn" data-lb-index="19" aria-label="Open Client Solutions / CS Hub (Inspired by Notion Workspace) in lightbox">
+            <img src="assets/role-2-cs-notion.webp" alt="Client Solutions / CS Hub — Inspired by Notion Workspace" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <!-- 3. Ops & Admin Command (Vercel) -->
+        <article class="wall-card role-card" data-theme="dark" data-group="ops">
+          <div class="wall-card-top">
+            <span class="wall-badge">Role 3 · Dark</span>
+            <a class="ref-link" href="https://mobbin.com/screens/f58e584d-9481-4125-961f-b08bde53529b" target="_blank" rel="noopener">Inspired by Vercel Dashboard ↗</a>
+          </div>
+          <div>
+            <h3>Ops &amp; Admin Command</h3>
+            <p>Adapts Vercel's tabbed KPI analytics panel above split operational monitors onto Deep Ink (#0B1410 + #86C76A) — showing scheduled routines with clean status pills and zero noisy raw red log lines (7.11:1 AAA min).</p>
+            <div class="a2ui-tags">
+              <span class="a2ui-tag">MetricRow</span>
+              <span class="a2ui-tag">WorkflowList</span>
+              <span class="a2ui-tag">AgentLauncherGrid</span>
+              <span class="a2ui-tag">PromptBar</span>
+              <span class="a2ui-tag">StatusBanner</span>
+            </div>
+          </div>
+          <button class="shot-btn" data-lb-index="20" aria-label="Open Ops &amp; Admin Command (Inspired by Vercel Dashboard) in lightbox">
+            <img src="assets/role-3-ops-vercel.webp" alt="Ops &amp; Admin Command — Inspired by Vercel Dashboard" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <!-- 4. Marketing & Content Studio (Figma) -->
+        <article class="wall-card role-card" data-theme="light" data-group="gtm">
+          <div class="wall-card-top">
+            <span class="wall-badge">Role 4 · Light</span>
+            <a class="ref-link" href="https://mobbin.com/screens/96b29ae0-3c65-48b8-8ddd-d1088fd645ff" target="_blank" rel="noopener">Inspired by Figma Home ↗</a>
+          </div>
+          <div>
+            <h3>Marketing &amp; Content Studio</h3>
+            <p>Adapts Figma's visual 4-column Recents thumbnail gallery and quick-create toolbar into a campaign workspace pairing Copywriter, Social, Launch Brief, and Brand Voice agents with saved briefs &amp; brand guides (7.83:1 AAA min).</p>
+            <div class="a2ui-tags">
+              <span class="a2ui-tag">PromptBar</span>
+              <span class="a2ui-tag">AgentLauncherGrid</span>
+              <span class="a2ui-tag">SavedFilesGrid</span>
+              <span class="a2ui-tag">KnowledgeShelf</span>
+              <span class="a2ui-tag">WorkflowList</span>
+            </div>
+          </div>
+          <button class="shot-btn" data-lb-index="21" aria-label="Open Marketing &amp; Content Studio (Inspired by Figma Home) in lightbox">
+            <img src="assets/role-4-marketing-figma.webp" alt="Marketing &amp; Content Studio — Inspired by Figma Home" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <!-- 5. Customer Support Triage (Intercom) -->
+        <article class="wall-card role-card" data-theme="light" data-group="ops">
+          <div class="wall-card-top">
+            <span class="wall-badge">Role 5 · Light</span>
+            <a class="ref-link" href="https://mobbin.com/screens/d8af2e09-6a33-4d43-99b3-b5045f9dd2a1" target="_blank" rel="noopener">Inspired by Intercom Operator ↗</a>
+          </div>
+          <div>
+            <h3>Customer Support Triage</h3>
+            <p>Adapts Intercom's dual-rail Operator canvas with a centered "Where shall we start?" AI composer grounded in Help Center Brain, plus stacked one-click triage &amp; escalation workflows directly below (7.83:1 AAA min).</p>
+            <div class="a2ui-tags">
+              <span class="a2ui-tag">HeroGreeting</span>
+              <span class="a2ui-tag">PromptBar</span>
+              <span class="a2ui-tag">WorkflowList</span>
+              <span class="a2ui-tag">KnowledgeShelf</span>
+              <span class="a2ui-tag">AgentLauncherGrid</span>
+            </div>
+          </div>
+          <button class="shot-btn" data-lb-index="22" aria-label="Open Customer Support Triage (Inspired by Intercom Operator) in lightbox">
+            <img src="assets/role-5-support-intercom.webp" alt="Customer Support Triage — Inspired by Intercom Operator" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <!-- 6. Product & Team Lead Workspace (Linear) -->
+        <article class="wall-card role-card" data-theme="dark" data-group="leadership">
+          <div class="wall-card-top">
+            <span class="wall-badge">Role 6 · Dark</span>
+            <a class="ref-link" href="https://mobbin.com/screens/fc208a44-dbf9-4f79-b9b0-db57f9840964" target="_blank" rel="noopener">Inspired by Linear Workspace ↗</a>
+          </div>
+          <div>
+            <h3>Product &amp; Team Lead Workspace</h3>
+            <p>Adapts Linear's crisp dark 3-column sprint board onto Deep Ink (#0B1410 + #86C76A) — organizing queued specs, running synthesis routines, and completed team outputs alongside PRD &amp; Interview agents (7.11:1 AAA min).</p>
+            <div class="a2ui-tags">
+              <span class="a2ui-tag">PromptBar</span>
+              <span class="a2ui-tag">WorkflowList</span>
+              <span class="a2ui-tag">ActivityFeed</span>
+              <span class="a2ui-tag">KnowledgeShelf</span>
+              <span class="a2ui-tag">AgentLauncherGrid</span>
+            </div>
+          </div>
+          <button class="shot-btn" data-lb-index="23" aria-label="Open Product &amp; Team Lead Workspace (Inspired by Linear Workspace) in lightbox">
+            <img src="assets/role-6-product-linear.webp" alt="Product &amp; Team Lead Workspace — Inspired by Linear Workspace" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <!-- 7. Personal / First-Day Starter (Perplexity) -->
+        <article class="wall-card role-card" data-theme="light" data-group="ops">
+          <div class="wall-card-top">
+            <span class="wall-badge">Role 7 · Light</span>
+            <a class="ref-link" href="https://mobbin.com/screens/6332acaa-f7ab-4ecd-a118-fa2566d2fbc6" target="_blank" rel="noopener">Inspired by Perplexity Home ↗</a>
+          </div>
+          <div>
+            <h3>Personal / First-Day Starter</h3>
+            <p>Adapts Perplexity's ultra-calm centered search canvas and stacked starter prompts into a zero-overwhelm Day-1 Home with Cricket's friendly mascot, big Ask bar, and 3 everyday helper agents (7.84:1 AAA min).</p>
+            <div class="a2ui-tags">
+              <span class="a2ui-tag">HeroGreeting</span>
+              <span class="a2ui-tag">PromptBar</span>
+              <span class="a2ui-tag">QuickPrompts</span>
+              <span class="a2ui-tag">AgentLauncherGrid</span>
+              <span class="a2ui-tag">SavedFilesGrid</span>
+            </div>
+          </div>
+          <button class="shot-btn" data-lb-index="24" aria-label="Open Personal / First-Day Starter (Inspired by Perplexity Home) in lightbox">
+            <img src="assets/role-7-starter-perplexity.webp" alt="Personal / First-Day Starter — Inspired by Perplexity Home" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <!-- 8. Compliance & Workspace Overview (Vanta) -->
+        <article class="wall-card role-card" data-theme="light" data-group="ops">
+          <div class="wall-card-top">
+            <span class="wall-badge teal">Role 8 · Light</span>
+            <a class="ref-link" href="https://mobbin.com/screens/f936f648-e4f1-41a2-84cd-051eb56fe366" target="_blank" rel="noopener">Inspired by Vanta Compliance ↗</a>
+          </div>
+          <div>
+            <h3>Compliance &amp; Workspace Overview</h3>
+            <p>Adapts Vanta's readiness ring &amp; control progress bar above 3-column governance monitoring — tracking verified Company Brain policies, audit-ready workflow runs, review agents, and verified exports (7.83:1 AAA min).</p>
+            <div class="a2ui-tags">
+              <span class="a2ui-tag">StatusBanner</span>
+              <span class="a2ui-tag">KnowledgeShelf</span>
+              <span class="a2ui-tag">WorkflowList</span>
+              <span class="a2ui-tag">AgentLauncherGrid</span>
+              <span class="a2ui-tag">SavedFilesGrid</span>
+            </div>
+          </div>
+          <button class="shot-btn" data-lb-index="25" aria-label="Open Compliance &amp; Workspace Overview (Inspired by Vanta Compliance) in lightbox">
+            <img src="assets/role-8-compliance-vanta.webp" alt="Compliance &amp; Workspace Overview — Inspired by Vanta Compliance" loading="lazy">
             <span class="zoom-hint">Click to zoom ⤢</span>
           </button>
         </article>
@@ -667,7 +889,16 @@ const ITEMS = [
   // v1 core flows (15..17)
   { src: "assets/template-picker-onboarding.webp", badge: "v1 · Flow 1", title: "First Sign-Up Template Gallery", cap: "Onboarding Step 2 of 3 (and Settings switcher) with role/vibe filters plus a bottom Template Finder bar built to scale to 100+ CS templates." },
   { src: "assets/template-picker-preview.webp", badge: "v1 · Flow 2", title: "Live Template Preview & Switcher", cap: "Live preview modal with Light/Dark toggle, plain-English A2UI block checklist, quick-switcher filmstrip, and one clear orange CTA." },
-  { src: "assets/template-picker-v1-trimmed.webp", badge: "v1 · Flow 3", title: "Discover v1 (Built Features Only)", cap: "Proves that trimming unbuilt social/gamification widgets still leaves a warm, modern Home powered 100% by real Cricket features today." }
+  { src: "assets/template-picker-v1-trimmed.webp", badge: "v1 · Flow 3", title: "Discover v1 (Built Features Only)", cap: "Proves that trimming unbuilt social/gamification widgets still leaves a warm, modern Home powered 100% by real Cricket features today." },
+  // Role-based live-app starter templates (18..25)
+  { src: "assets/role-1-executive-stripe.webp", badge: "Role 1 · Inspired by Stripe", title: "Executive / Founder Brief (Light)", cap: "Modeled on Stripe Dashboard (Mobbin): Today metric-trend cards, right Executive Agents rail, and 3-column summary footer using shared A2UI blocks (min contrast 7.83:1 AAA, 0 failures)." },
+  { src: "assets/role-2-cs-notion.webp", badge: "Role 2 · Inspired by Notion", title: "Client Solutions / CS Hub (Light)", cap: "Modeled on Notion Workspace (Mobbin): Editorial cover banner, account sidebar, Client Kickoff launchers, active account routines, CS playbooks, and deliverables (min contrast 7.83:1 AAA, 0 failures)." },
+  { src: "assets/role-3-ops-vercel.webp", badge: "Role 3 · Inspired by Vercel", title: "Ops & Admin Command (Dark)", cap: "Modeled on Vercel Dashboard (Mobbin): Tabbed KPI analytics chart above split routine monitors and Ops automation agents on Deep Ink #0B1410 + #86C76A (min contrast 7.11:1 AAA, 0 failures)." },
+  { src: "assets/role-4-marketing-figma.webp", badge: "Role 4 · Inspired by Figma", title: "Marketing & Content Studio (Light)", cap: "Modeled on Figma Home (Mobbin): Visual 4-column thumbnail gallery for Content Agents, Brand Guidelines, campaign workflows, and saved briefs (min contrast 7.83:1 AAA, 0 failures)." },
+  { src: "assets/role-5-support-intercom.webp", badge: "Role 5 · Inspired by Intercom", title: "Customer Support Triage (Light)", cap: "Modeled on Intercom Operator (Mobbin): Dual-rail support sidebar with centered Help Center Brain composer and stacked triage workflows (min contrast 7.83:1 AAA, 0 failures)." },
+  { src: "assets/role-6-product-linear.webp", badge: "Role 6 · Inspired by Linear", title: "Product & Team Lead Workspace (Dark)", cap: "Modeled on Linear Workspace (Mobbin): Structured 3-column dark sprint board for queued specs, running synthesis routines, and verified team outputs (min contrast 7.11:1 AAA, 0 failures)." },
+  { src: "assets/role-7-starter-perplexity.webp", badge: "Role 7 · Inspired by Perplexity", title: "Personal / First-Day Starter (Light)", cap: "Modeled on Perplexity Home (Mobbin): Ultra-calm centered Ask Cricket prompt box, stacked starter suggestions, and 3 everyday helper agents (min contrast 7.84:1 AAA, 0 failures)." },
+  { src: "assets/role-8-compliance-vanta.webp", badge: "Role 8 · Inspired by Vanta", title: "Compliance & Workspace Overview (Light)", cap: "Modeled on Vanta Compliance (Mobbin): Policy readiness ring + progress bar above 3-column governance monitoring, audit workflows, and verified exports (min contrast 7.83:1 AAA, 0 failures)." }
 ];
 
 const lb = document.getElementById("lightbox");
@@ -710,6 +941,21 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeLb();
   else if (e.key === "ArrowLeft") openLb(cur - 1);
   else if (e.key === "ArrowRight") openLb(cur + 1);
+});
+
+
+// Role template filter pills
+const filterBtns = Array.from(document.querySelectorAll("[data-role-filter]"));
+const roleCards = Array.from(document.querySelectorAll(".role-card"));
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const f = btn.getAttribute("data-role-filter");
+    filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    roleCards.forEach(c => {
+      const show = f === "all" || c.dataset.theme === f || c.dataset.group === f;
+      c.classList.toggle("is-hidden", !show);
+    });
+  });
 });
 
 // Active nav highlight on scroll
