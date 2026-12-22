@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cricket Dashboard Template Picker — Visual Explorations (v3 → v1)</title>
+<meta name="description" content="Visual-first Dashboard Template Picker explorations (v3, v2, v1) for Cricket, built in Mia Horm's approved WCAG AAA palette for Angelica Steele & Nick Steele.">
+<meta name="theme-color" content="#0B1410">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+:root{
+  --bg:#F7F9F5;
+  --surface:#FFFFFF;
+  --ink:#0B1410;
+  --muted:#3B4A41;
+  --green:#234A0B;
+  --green-mid:#1E8449;
+  --green-dark-safe:#86C76A;
+  --teal:#015A6C;
+  --orange:#F99241;
+  --line:#DDE5DA;
+  --soft:#EAF2E6;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.022em;line-height:1.14;margin:0}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{color:var(--teal)}
+:focus-visible{outline:3px solid #2563EB;outline-offset:3px;border-radius:6px}
+img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:200}
+.skip:focus{left:12px;color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Sticky top header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(247,249,245,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand-dot{width:28px;height:28px;border-radius:9px;background:var(--green);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+nav.main{margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.main::-webkit-scrollbar{display:none}
+nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+nav.main a{display:block;padding:8px 13px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap;transition:background .15s,color .15s}
+nav.main a:hover{background:#E6EFE1}
+nav.main a[aria-current="true"]{background:var(--ink);color:#fff}
+nav.main a.rec-tab{background:var(--green);color:#fff}
+nav.main a.rec-tab:hover{background:var(--teal);color:#fff}
+nav.main a.rec-tab[aria-current="true"]{background:var(--ink);color:#fff}
+nav.main a.ext{border:1px solid var(--line);background:#fff;font-size:13.5px;padding:7px 12px;margin-left:4px}
+nav.main a.ext:hover{border-color:var(--green);color:var(--green);background:#fff}
+
+/* Sections */
+section.block{padding:80px 0;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.eyebrow.rec{background:var(--green);color:#fff;padding:8px 13px;border-radius:999px}
+.eyebrow.dark{background:var(--ink);color:var(--green-dark-safe);padding:8px 13px;border-radius:999px}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:14px}
+.lead{font-size:19px;color:var(--muted);max-width:780px;margin:0 0 36px;line-height:1.55}
+.muted{color:var(--muted)}
+
+/* Cover / Hero */
+.cover{padding:64px 0 68px;background:radial-gradient(900px 520px at 88% -10%,rgba(249,146,65,.18) 0%,rgba(249,146,65,0) 60%),radial-gradient(850px 520px at 0% 0%,rgba(134,199,106,.20) 0%,rgba(134,199,106,0) 60%);border-bottom:1px solid var(--line)}
+.cover h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;max-width:920px;margin-bottom:18px}
+.cover h1 em{font-style:normal;color:var(--green)}
+.cover .sub{font-size:19.5px;color:var(--muted);max-width:780px;margin:0 0 26px;line-height:1.55}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font:700 15px "Plus Jakarta Sans",Inter,sans-serif;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--orange);color:var(--ink);box-shadow:0 6px 18px rgba(249,146,65,.28)}
+.btn-primary:hover{color:var(--ink);box-shadow:0 10px 24px rgba(249,146,65,.36)}
+.btn-secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-secondary:hover{border-color:var(--green);color:var(--green)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:13.5px;color:var(--ink)}
+.pill strong{color:var(--green)}
+
+.hero-collage{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:stretch}
+.hero-collage .col-right{display:grid;gap:16px}
+.hero-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(11,20,16,.13);background:var(--ink);cursor:zoom-in}
+.hero-card img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.hero-card:hover img{transform:scale(1.015)}
+.hero-badge{position:absolute;left:14px;bottom:14px;background:rgba(11,20,16,.88);color:#fff;padding:7px 12px;border-radius:999px;font:600 13px Inter,sans-serif;backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:7px}
+.hero-badge .dot{width:8px;height:8px;border-radius:999px;background:var(--orange)}
+
+/* Rationale cards */
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:32px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;box-shadow:0 4px 18px rgba(11,20,16,.03)}
+.card-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--green);font:800 15px "Plus Jakarta Sans",sans-serif;margin-bottom:14px}
+.card h3{font-size:19.5px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.58}
+
+/* Evolution & Palette bar */
+.evo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.evo-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.evo-item.active{border-color:var(--green);background:#F2F8EE}
+.evo-tag{font:700 12px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
+.evo-item.active .evo-tag{color:var(--green)}
+.evo-item h4{font-size:17px;margin-bottom:6px}
+.evo-item p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
+
+.palette-bar{background:var(--ink);color:#fff;border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.palette-bar h4{font-size:17px;margin-bottom:4px;color:#fff}
+.palette-bar p{margin:0;font-size:14.5px;color:#C8D6CD}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatch{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.swatch i{width:16px;height:16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);display:inline-block}
+
+/* Gallery Cards */
+.featured-wall{background:#fff;border:2px solid var(--green);border-radius:26px;padding:24px;margin-bottom:28px;box-shadow:0 16px 46px rgba(11,20,16,.08)}
+.wall-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.wall-title-group{display:flex;gap:14px;align-items:flex-start}
+.wall-badge{flex:none;padding:6px 12px;border-radius:10px;background:var(--ink);color:#fff;font:800 13px "Plus Jakarta Sans",sans-serif;letter-spacing:.02em}
+.wall-badge.lead-pick{background:var(--orange);color:var(--ink)}
+.wall-badge.teal{background:var(--teal);color:#fff}
+.wall-head h3{font-size:22px;margin-bottom:4px}
+.wall-head p{margin:0;color:var(--muted);font-size:15px;max-width:700px}
+.wall-meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink)}
+.chip .sw{width:10px;height:10px;border-radius:999px;border:1px solid rgba(0,0,0,.18)}
+
+.shot-btn{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;transition:transform .16s ease,box-shadow .16s ease}
+.shot-btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(11,20,16,.14)}
+.shot-btn img{width:100%;display:block}
+.zoom-hint{position:absolute;right:12px;bottom:12px;background:rgba(11,20,16,.84);color:#fff;font:600 12.5px Inter,sans-serif;padding:6px 11px;border-radius:999px;opacity:0;transition:opacity .15s}
+.shot-btn:hover .zoom-hint,.shot-btn:focus-visible .zoom-hint{opacity:1}
+
+.wall-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.wall-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 24px rgba(11,20,16,.04);display:flex;flex-direction:column;gap:12px}
+.wall-card.highlight{border-color:var(--orange);box-shadow:0 10px 30px rgba(249,146,65,.12)}
+.wall-card h3{font-size:18.5px;margin-bottom:4px}
+.wall-card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.5}
+.wall-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.sub-heading{font-size:24px;font-weight:800;margin:44px 0 8px}
+.sub-lead{font-size:16px;color:var(--muted);margin:0 0 22px;max-width:740px}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(11,20,16,.94);backdrop-filter:blur(10px);display:none;flex-direction:column;padding:18px 24px}
+.lb.open{display:flex}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;margin-bottom:12px}
+.lb-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lb-badge{background:var(--orange);color:var(--ink);font:800 12.5px "Plus Jakarta Sans",sans-serif;padding:5px 10px;border-radius:999px}
+.lb-title{font:700 16px "Plus Jakarta Sans",sans-serif}
+.lb-count{font-size:13.5px;color:#B8C7BD}
+.lb-controls{display:flex;gap:8px}
+.lb-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .15s}
+.lb-btn:hover{background:rgba(255,255,255,.24)}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:999px;background:rgba(11,20,16,.78);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-nav:hover{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.lb-prev{left:8px}
+.lb-next{right:8px}
+.lb-cap{color:#D4E0D8;font-size:14.5px;text-align:center;margin-top:12px;max-width:860px;align-self:center}
+
+footer{padding:44px 0 60px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+
+@media (max-width:960px){
+  .hero-collage,.grid4,.wall-grid,.flow-grid,.evo-strip{grid-template-columns:1fr}
+  .lb-nav{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true">✦</span> Cricket Template Picker</a>
+    <nav class="main" aria-label="Sections">
+      <ul>
+        <li><a href="#v3" class="rec-tab">v3 · Recommended</a></li>
+        <li><a href="#why">Why This Way</a></li>
+        <li><a href="#v2">v2 · Scatter</a></li>
+        <li><a href="#v1">v1 · Uniform &amp; Flows</a></li>
+        <li><a href="https://mjohnson-myndfury.github.io/cricket-home-concepts/" target="_blank" rel="noopener" class="ext">Home Concepts ↗</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="cover" id="top">
+    <div class="wrap">
+      <div class="eyebrow">Prepared for Angelica Steele &amp; Nick Steele · Dec 2026</div>
+      <h1>Cricket Dashboard <em>Template Picker</em> — v3 through v1</h1>
+      <p class="sub">
+        A visual-first onboarding &amp; template gallery inspired by <strong>tryjuice.ai</strong>, designed to pair with Nick's <strong>A2UI dashboard system</strong> so Matt and Client Solutions can publish role-based starter templates without custom CSS. Every wall is built strictly in Mia Horm's approved high-contrast B5 palette with <strong>zero WCAG AAA contrast failures</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#v3">Start with v3 (Strongest) ↓</a>
+        <a class="btn btn-secondary" href="#why">Read Design Rationale</a>
+        <a class="btn btn-secondary" href="https://mjohnson-myndfury.github.io/cricket-home-concepts/" target="_blank" rel="noopener">Open Cricket Home Concepts ↗</a>
+      </div>
+      <div class="meta">
+        <span class="pill"><strong>Lead Pick:</strong> v3-2 Deep Ink Hero Scatter</span>
+        <span class="pill"><strong>18 Screens:</strong> v3 (5) · v2 (5) · v1 (5 + 3 Flows)</span>
+        <span class="pill"><strong>Contrast:</strong> 0 WCAG AAA failures (7.40:1–7.83:1 min)</span>
+        <span class="pill"><strong>Click any screen</strong> for full-res lightbox zoom</span>
+      </div>
+
+      <div class="hero-collage">
+        <div class="hero-card" data-lb-index="0" role="button" tabindex="0" aria-label="Zoom v3-2 Deep Ink Hero Scatter">
+          <img src="assets/wall-v3-2-ink-scatter.webp" alt="v3-2 Deep Ink Hero Scatter — Lead Direction">
+          <span class="hero-badge"><span class="dot"></span> Lead Direction · v3-2 Deep Ink Hero Scatter</span>
+        </div>
+        <div class="col-right">
+          <div class="hero-card" data-lb-index="2" role="button" tabindex="0" aria-label="Zoom v3-3 Warm Off-White Scatter">
+            <img src="assets/wall-v3-3-offwhite-collage.webp" alt="v3-3 Warm Off-White Scatter">
+            <span class="hero-badge">Light Mode · v3-3 Warm Off-White</span>
+          </div>
+          <div class="hero-card" data-lb-index="3" role="button" tabindex="0" aria-label="Zoom v3-4 Cricket Deep Green Studio Scatter">
+            <img src="assets/wall-v3-4-deepgreen-scatter.webp" alt="v3-4 Cricket Deep Green Studio Scatter">
+            <span class="hero-badge">Brand Green · v3-4 Deep Green Studio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERSION 3 (RECOMMENDED — FIRST!) -->
+  <section class="block" id="v3">
+    <div class="wrap">
+      <div class="eyebrow rec">★ Recommended · Start Here</div>
+      <h2>Version 3 — Big + Small Freeform Scatter</h2>
+      <p class="lead">
+        Matt's strongest set. v3 keeps the energetic, editorial scatter rhythm we discovered in <code>v2-2</code>, but removes every tall skinny vertical strip (<code>w/h &ge; 1.15</code>) so every single dashboard card sits in natural big or small landscape proportions around the floating Cricket prompt box.
+      </p>
+
+      <!-- Lead Pick: v3-2 -->
+      <article class="featured-wall">
+        <div class="wall-head">
+          <div class="wall-title-group">
+            <span class="wall-badge lead-pick">LEAD PICK · v3-2</span>
+            <div>
+              <h3>Deep Ink Hero Scatter</h3>
+              <p>Direct upgrade of Matt's favorite v2-2 scatter: dramatic scale jumps between XL hero dashboards and compact landscape cards, generous breathing room, and zero skinny edge strips over Deep Ink.</p>
+            </div>
+          </div>
+          <div class="wall-meta">
+            <span class="chip"><span class="sw" style="background:#0B1410"></span>#0B1410 Deep Ink</span>
+            <span class="chip">Min Contrast 7.83:1 (AAA)</span>
+            <span class="chip">0 Failures</span>
+          </div>
+        </div>
+        <button class="shot-btn" data-lb-index="0" aria-label="Open v3-2 Deep Ink Hero Scatter in lightbox">
+          <img src="assets/wall-v3-2-ink-scatter.webp" alt="v3-2 Deep Ink Hero Scatter">
+          <span class="zoom-hint">Click to zoom ⤢</span>
+        </button>
+      </article>
+
+      <div class="wall-grid">
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v3-1</span>
+            <span class="chip"><span class="sw" style="background:#0B1410"></span>#0B1410 · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Deep Ink Big + Small Collage</h3>
+            <p>Cleaned-up evolution of v2-1 pairing XL Playbooks, Studio, and Discover heroes with compact landscape cards over Deep Ink.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="1" aria-label="Open v3-1 Deep Ink Big + Small Collage in lightbox">
+            <img src="assets/wall-v3-1-ink-collage.webp" alt="v3-1 Deep Ink Big + Small Collage" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v3-3</span>
+            <span class="chip"><span class="sw" style="background:#F7F9F5"></span>#F7F9F5 · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Warm Off-White Scatter</h3>
+            <p>Bright, airy big-and-small scatter over Mia's warm off-white surface, anchored by a high-contrast Deep Ink floating prompt box.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="2" aria-label="Open v3-3 Warm Off-White Scatter in lightbox">
+            <img src="assets/wall-v3-3-offwhite-collage.webp" alt="v3-3 Warm Off-White Scatter" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v3-4</span>
+            <span class="chip"><span class="sw" style="background:#234A0B"></span>#234A0B · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Cricket Deep Green Studio Scatter</h3>
+            <p>Energetic big-and-small clusters popping off Cricket Deep Green with a crisp white floating prompt box and orange CTA.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="3" aria-label="Open v3-4 Cricket Deep Green Studio Scatter in lightbox">
+            <img src="assets/wall-v3-4-deepgreen-scatter.webp" alt="v3-4 Cricket Deep Green Studio Scatter" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge teal">v3-5</span>
+            <span class="chip"><span class="sw" style="background:#015A6C"></span>#015A6C · 7.40:1 AAA</span>
+          </div>
+          <div>
+            <h3>Cricket Deep Teal Editorial Scatter</h3>
+            <p>Magazine-spread mix with an oversized Playbooks centerpiece and sweeping lower heroes over Cricket Deep Teal.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="4" aria-label="Open v3-5 Cricket Deep Teal Editorial Scatter in lightbox">
+            <img src="assets/wall-v3-5-deepteal-collage.webp" alt="v3-5 Cricket Deep Teal Editorial Scatter" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY IT'S BUILT THIS WAY -->
+  <section class="block" id="why">
+    <div class="wrap">
+      <div class="eyebrow">Design Rationale</div>
+      <h2>Why It's Built This Way</h2>
+      <p class="lead">
+        Four core product and design decisions behind the Template Picker — balancing instant visual delight for first-time users with clean engineering reuse for Nick's A2UI dashboard system.
+      </p>
+
+      <div class="grid4">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3>Visual-First Discovery (tryjuice.ai Pattern)</h3>
+          <p>Instead of burying starter layouts inside a dry settings dropdown, a full-bleed wall of real Cricket dashboards sits behind a centered floating prompt box. New users immediately pick by feel or type what their team does to narrow the gallery.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3>Why We Evolved v1 → v2 → v3</h3>
+          <p><strong>v1</strong> proved the uniform wall and core 3-screen picker flow. <strong>v2</strong> broke the grid rigidity and uncovered <code>v2-2</code>'s expressive scatter energy. <strong>v3</strong> keeps that energy while removing every tall skinny vertical strip (<code>w/h &ge; 1.15</code>) so every card reads as a real dashboard.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3>100% Mia B5 Palette &amp; WCAG AAA Verified</h3>
+          <p>Every wall strictly uses Mia Horm's approved high-contrast palette — warm off-white, Deep Ink, Cricket Deep Green, Deep Teal, orange CTA with dark ink text, and dark-safe green — audited at <strong>0 WCAG AAA failures</strong> (7.40:1–7.83:1 min contrast across all 15 walls).</p>
+        </div>
+        <div class="card">
+          <div class="card-num">04</div>
+          <h3>Built for Nick's A2UI System &amp; CS Scale</h3>
+          <p>Every template is simply a saved arrangement of shared A2UI blocks plus a role preset and Light/Dark mode — <strong>zero per-page custom CSS</strong>. v1 stays strictly scoped to currently built Cricket features, with Phase 2 social/gamification widgets split out cleanly in Productboard.</p>
+        </div>
+      </div>
+
+      <div class="evo-strip">
+        <div class="evo-item active">
+          <span class="evo-tag">Version 3 · Recommended</span>
+          <h4>Big + Small Freeform Scatter</h4>
+          <p>All tall skinny strips removed. Natural big and small dashboard proportions with maximum visual energy and zero contrast failures.</p>
+        </div>
+        <div class="evo-item">
+          <span class="evo-tag">Version 2 · Exploration</span>
+          <h4>Less-Uniform Collage &amp; Scatter</h4>
+          <p>Broke the uniform grid and found the winning <code>v2-2</code> scatter rhythm, while revealing that narrow vertical slices felt cramped.</p>
+        </div>
+        <div class="evo-item">
+          <span class="evo-tag">Version 1 · Foundation</span>
+          <h4>Uniform Walls + 3 Core Picker Flows</h4>
+          <p>Established the 5 palette treatments plus the onboarding gallery, live preview modal, and v1 built-features-only Home trim.</p>
+        </div>
+      </div>
+
+      <div class="palette-bar">
+        <div>
+          <h4>Mia Horm Approved B5 Palette · WCAG AAA Audited</h4>
+          <p>Zero contrast failures across all 15 wall variants (automated audit: 7.40:1–7.83:1 minimum text contrast).</p>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="background:#F7F9F5"></i>#F7F9F5 Off-White</span>
+          <span class="swatch"><i style="background:#0B1410"></i>#0B1410 Deep Ink</span>
+          <span class="swatch"><i style="background:#234A0B"></i>#234A0B Deep Green</span>
+          <span class="swatch"><i style="background:#015A6C"></i>#015A6C Deep Teal</span>
+          <span class="swatch"><i style="background:#F99241"></i>#F99241 CTA Orange</span>
+          <span class="swatch"><i style="background:#86C76A"></i>#86C76A Dark-Safe Green</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERSION 2 -->
+  <section class="block" id="v2">
+    <div class="wrap">
+      <div class="eyebrow dark">Version 2 · Creative Breakthrough</div>
+      <h2>Less-Uniform Collage &amp; Scatter Exploration</h2>
+      <p class="lead">
+        Here we pushed away from uniform rows to test dramatic scale jumps and studio-wall chaos. <strong>v2-2</strong> unlocked the freeform scatter energy Matt loved — and reviewing this set made it obvious we should drop the tall skinny vertical strips in v3.
+      </p>
+
+      <div class="wall-grid">
+        <article class="wall-card highlight">
+          <div class="wall-card-top">
+            <span class="wall-badge lead-pick">BREAKTHROUGH · v2-2</span>
+            <span class="chip"><span class="sw" style="background:#0B1410"></span>#0B1410 · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Deep Ink Freeform Scatter</h3>
+            <p>The breakthrough direction that inspired v3: bold scale contrast, lively floating clusters, and strong breathing room around the prompt box.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="6" aria-label="Open v2-2 Deep Ink Freeform Scatter in lightbox">
+            <img src="assets/wall-v2-2-ink-scatter.webp" alt="v2-2 Deep Ink Freeform Scatter" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v2-1</span>
+            <span class="chip"><span class="sw" style="background:#0B1410"></span>#0B1410 · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Deep Ink Asymmetric Collage</h3>
+            <p>First evolution off v1 Wall 2 with unequal-width columns, XL heroes, compact tiles, and tall edge slices (later removed in v3).</p>
+          </div>
+          <button class="shot-btn" data-lb-index="5" aria-label="Open v2-1 Deep Ink Asymmetric Collage in lightbox">
+            <img src="assets/wall-v2-1-ink-collage.webp" alt="v2-1 Deep Ink Asymmetric Collage" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v2-3</span>
+            <span class="chip"><span class="sw" style="background:#F7F9F5"></span>#F7F9F5 · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Warm Off-White Mixed-Scale Collage</h3>
+            <p>Light editorial collage pairing XL Discover and Workflows heroes with tall vertical slices and compact squares over warm off-white.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="7" aria-label="Open v2-3 Warm Off-White Mixed-Scale Collage in lightbox">
+            <img src="assets/wall-v2-3-offwhite-collage.webp" alt="v2-3 Warm Off-White Mixed-Scale Collage" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v2-4</span>
+            <span class="chip"><span class="sw" style="background:#234A0B"></span>#234A0B · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Cricket Deep Green Studio Wall</h3>
+            <p>Freeform studio-wall scatter popping off Cricket Deep Green with a crisp white floating prompt box.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="8" aria-label="Open v2-4 Cricket Deep Green Studio Wall in lightbox">
+            <img src="assets/wall-v2-4-deepgreen-scatter.webp" alt="v2-4 Cricket Deep Green Studio Wall" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge teal">v2-5</span>
+            <span class="chip"><span class="sw" style="background:#015A6C"></span>#015A6C · 7.40:1 AAA</span>
+          </div>
+          <div>
+            <h3>Cricket Deep Teal Editorial Chaos</h3>
+            <p>Magazine-spread mix with an oversized centerpiece, tight 2×2 detail cluster, and tall edge-bleeding strips over Deep Teal.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="9" aria-label="Open v2-5 Cricket Deep Teal Editorial Chaos in lightbox">
+            <img src="assets/wall-v2-5-deepteal-collage.webp" alt="v2-5 Cricket Deep Teal Editorial Chaos" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERSION 1 -->
+  <section class="block" id="v1">
+    <div class="wrap">
+      <div class="eyebrow">Version 1 · Foundation &amp; Core Flows</div>
+      <h2>Uniform Wall Explorations &amp; Core Picker Flows</h2>
+      <p class="lead">
+        The initial foundation set: 5 uniform <code>tryjuice.ai</code>-inspired wall treatments across Mia's B5 palette, plus the 3 core structural screens showing how first sign-up, live template preview, and v1 built-features-only trimming work end to end.
+      </p>
+
+      <h3 class="sub-heading">5 Uniform Wall Explorations</h3>
+      <p class="sub-lead">Our first pass testing surface colors and floating prompt-box contrast before introducing mixed-scale scatter in v2 and v3.</p>
+
+      <div class="wall-grid">
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v1 · Wall 1</span>
+            <span class="chip"><span class="sw" style="background:#F7F9F5"></span>#F7F9F5 · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Warm Off-White + Dark Prompt Box</h3>
+            <p>Airy uniform gallery over Mia's warm off-white surface anchored by a Deep Ink floating prompt box.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="10" aria-label="Open v1 Wall 1 Warm Off-White + Dark Prompt Box in lightbox">
+            <img src="assets/wall-1-offwhite-darkbox.webp" alt="v1 Wall 1 Warm Off-White + Dark Prompt Box" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v1 · Wall 2</span>
+            <span class="chip"><span class="sw" style="background:#0B1410"></span>#0B1410 · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Deep Ink Dark Gallery</h3>
+            <p>Uniform dark gallery over Deep Ink — the color direction that sparked Matt's preference for the dark studio-wall look.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="11" aria-label="Open v1 Wall 2 Deep Ink Dark Gallery in lightbox">
+            <img src="assets/wall-2-ink-dark.webp" alt="v1 Wall 2 Deep Ink Dark Gallery" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v1 · Wall 3</span>
+            <span class="chip"><span class="sw" style="background:#234A0B"></span>#234A0B · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Cricket Deep Green Wall</h3>
+            <p>Full-bleed uniform template wall on Cricket Deep Green with a crisp white floating prompt box.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="12" aria-label="Open v1 Wall 3 Cricket Deep Green Wall in lightbox">
+            <img src="assets/wall-3-deepgreen.webp" alt="v1 Wall 3 Cricket Deep Green Wall" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">v1 · Wall 4</span>
+            <span class="chip"><span class="sw" style="background:#F7F9F5"></span>#F7F9F5 · 7.83:1 AAA</span>
+          </div>
+          <div>
+            <h3>Warm Off-White + Crisp White Box</h3>
+            <p>Light-on-light variant pairing the warm off-white gallery with a crisp white elevated prompt box.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="13" aria-label="Open v1 Wall 4 Warm Off-White + Crisp White Box in lightbox">
+            <img src="assets/wall-4-offwhite-crispbox.webp" alt="v1 Wall 4 Warm Off-White + Crisp White Box" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge teal">v1 · Wall 5</span>
+            <span class="chip"><span class="sw" style="background:#015A6C"></span>#015A6C · 7.40:1 AAA</span>
+          </div>
+          <div>
+            <h3>Cricket Deep Teal Wall</h3>
+            <p>Uniform template wall on Cricket Deep Teal testing an alternate brand-safe dark canvas.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="14" aria-label="Open v1 Wall 5 Cricket Deep Teal Wall in lightbox">
+            <img src="assets/wall-5-deepteal.webp" alt="v1 Wall 5 Cricket Deep Teal Wall" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+      </div>
+
+      <h3 class="sub-heading">3 Core Structural Picker Flows</h3>
+      <p class="sub-lead">How the gallery connects to onboarding, live previewing, and a v1 launch scoped strictly to currently built Cricket features.</p>
+
+      <div class="flow-grid">
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">Flow 1 · Onboarding</span>
+          </div>
+          <div>
+            <h3>First Sign-Up Template Gallery</h3>
+            <p>Step 2 of 3 during onboarding (and anytime from Settings) with role/vibe filters plus a bottom Template Finder bar built to scale to 100+ CS templates.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="15" aria-label="Open Flow 1 Onboarding Template Gallery in lightbox">
+            <img src="assets/template-picker-onboarding.webp" alt="Flow 1 First Sign-Up Template Gallery" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">Flow 2 · Preview</span>
+          </div>
+          <div>
+            <h3>Live Template Preview &amp; Switcher</h3>
+            <p>Full live preview before applying, Light/Dark toggle, plain-English checklist of included A2UI blocks, quick-switcher filmstrip, and one clear orange CTA.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="16" aria-label="Open Flow 2 Live Template Preview in lightbox">
+            <img src="assets/template-picker-preview.webp" alt="Flow 2 Live Template Preview & Switcher" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+
+        <article class="wall-card">
+          <div class="wall-card-top">
+            <span class="wall-badge">Flow 3 · v1 Scope</span>
+          </div>
+          <div>
+            <h3>Discover v1 (Built Features Only)</h3>
+            <p>Proves that trimming unbuilt social/gamification widgets from Discover still leaves a warm, modern Home powered 100% by real Cricket features today.</p>
+          </div>
+          <button class="shot-btn" data-lb-index="17" aria-label="Open Flow 3 Discover v1 Built Features Only in lightbox">
+            <img src="assets/template-picker-v1-trimmed.webp" alt="Flow 3 Discover v1 Built Features Only" loading="lazy">
+            <span class="zoom-hint">Click to zoom ⤢</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Prepared by Matt Johnson for Angelica Steele &amp; Nick Steele · December 2026. Design proposals with sample content only; zero Cricket code or settings changed.</p>
+    <p><a href="https://mjohnson-myndfury.github.io/cricket-home-concepts/" target="_blank" rel="noopener">Cricket Home Concepts ↗</a></p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution screen preview">
+  <div class="lb-top">
+    <div class="lb-info">
+      <span class="lb-badge" id="lbBadge"></span>
+      <span class="lb-title" id="lbTitle"></span>
+      <span class="lb-count" id="lbCount"></span>
+    </div>
+    <div class="lb-controls">
+      <button class="lb-btn" id="lbClose" aria-label="Close lightbox">Close (Esc) ✕</button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">›</button>
+  </div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+const ITEMS = [
+  // v3 (0..4)
+  { src: "assets/wall-v3-2-ink-scatter.webp", badge: "v3-2 · LEAD PICK", title: "Deep Ink Hero Scatter", cap: "Matt's lead direction: dramatic scale jumps between XL hero dashboards and compact landscape cards with zero skinny strips over #0B1410 Deep Ink (min contrast 7.83:1 AAA)." },
+  { src: "assets/wall-v3-1-ink-collage.webp", badge: "v3-1", title: "Deep Ink Big + Small Collage", cap: "Cleaned-up evolution of v2-1 pairing XL Playbooks, Studio, and Discover heroes with compact landscape cards over #0B1410 Deep Ink (min contrast 7.83:1 AAA)." },
+  { src: "assets/wall-v3-3-offwhite-collage.webp", badge: "v3-3", title: "Warm Off-White Scatter", cap: "Bright, airy big-and-small scatter over #F7F9F5 Warm Off-White anchored by a Deep Ink floating prompt box (min contrast 7.83:1 AAA)." },
+  { src: "assets/wall-v3-4-deepgreen-scatter.webp", badge: "v3-4", title: "Cricket Deep Green Studio Scatter", cap: "Energetic big-and-small clusters popping off #234A0B Cricket Deep Green with a crisp white floating prompt box (min contrast 7.83:1 AAA)." },
+  { src: "assets/wall-v3-5-deepteal-collage.webp", badge: "v3-5", title: "Cricket Deep Teal Editorial Scatter", cap: "Magazine-spread mix with an oversized Playbooks centerpiece and sweeping lower heroes over #015A6C Cricket Deep Teal (min contrast 7.40:1 AAA)." },
+  // v2 (5..9)
+  { src: "assets/wall-v2-1-ink-collage.webp", badge: "v2-1", title: "Deep Ink Asymmetric Collage", cap: "First evolution off v1 Wall 2 with unequal-width columns, XL heroes, compact tiles, and tall edge slices (later removed in v3)." },
+  { src: "assets/wall-v2-2-ink-scatter.webp", badge: "v2-2 · BREAKTHROUGH", title: "Deep Ink Freeform Scatter", cap: "The breakthrough scatter direction that inspired v3 — bold scale jumps and floating energy over #0B1410 Deep Ink." },
+  { src: "assets/wall-v2-3-offwhite-collage.webp", badge: "v2-3", title: "Warm Off-White Mixed-Scale Collage", cap: "Light editorial collage pairing XL Discover and Workflows heroes with tall vertical slices and compact squares over #F7F9F5." },
+  { src: "assets/wall-v2-4-deepgreen-scatter.webp", badge: "v2-4", title: "Cricket Deep Green Studio Wall", cap: "Freeform studio-wall scatter popping off #234A0B Cricket Deep Green with a crisp white prompt box." },
+  { src: "assets/wall-v2-5-deepteal-collage.webp", badge: "v2-5", title: "Cricket Deep Teal Editorial Chaos", cap: "Magazine-spread mix with an oversized centerpiece, 2x2 detail cluster, and tall edge-bleeding strips over #015A6C Deep Teal." },
+  // v1 walls (10..14)
+  { src: "assets/wall-1-offwhite-darkbox.webp", badge: "v1 · Wall 1", title: "Warm Off-White + Dark Prompt Box", cap: "Uniform gallery over #F7F9F5 Warm Off-White anchored by a Deep Ink floating prompt box (min contrast 7.83:1 AAA)." },
+  { src: "assets/wall-2-ink-dark.webp", badge: "v1 · Wall 2", title: "Deep Ink Dark Gallery", cap: "Uniform dark gallery over #0B1410 Deep Ink — the color direction that sparked the dark studio-wall path (min contrast 7.83:1 AAA)." },
+  { src: "assets/wall-3-deepgreen.webp", badge: "v1 · Wall 3", title: "Cricket Deep Green Wall", cap: "Uniform template wall on #234A0B Cricket Deep Green with a crisp white floating prompt box (min contrast 7.83:1 AAA)." },
+  { src: "assets/wall-4-offwhite-crispbox.webp", badge: "v1 · Wall 4", title: "Warm Off-White + Crisp White Box", cap: "Light-on-light uniform gallery pairing #F7F9F5 Warm Off-White with a crisp white elevated prompt box (min contrast 7.83:1 AAA)." },
+  { src: "assets/wall-5-deepteal.webp", badge: "v1 · Wall 5", title: "Cricket Deep Teal Wall", cap: "Uniform template wall on #015A6C Cricket Deep Teal (min contrast 7.40:1 AAA)." },
+  // v1 core flows (15..17)
+  { src: "assets/template-picker-onboarding.webp", badge: "v1 · Flow 1", title: "First Sign-Up Template Gallery", cap: "Onboarding Step 2 of 3 (and Settings switcher) with role/vibe filters plus a bottom Template Finder bar built to scale to 100+ CS templates." },
+  { src: "assets/template-picker-preview.webp", badge: "v1 · Flow 2", title: "Live Template Preview & Switcher", cap: "Live preview modal with Light/Dark toggle, plain-English A2UI block checklist, quick-switcher filmstrip, and one clear orange CTA." },
+  { src: "assets/template-picker-v1-trimmed.webp", badge: "v1 · Flow 3", title: "Discover v1 (Built Features Only)", cap: "Proves that trimming unbuilt social/gamification widgets still leaves a warm, modern Home powered 100% by real Cricket features today." }
+];
+
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbBadge = document.getElementById("lbBadge");
+const lbTitle = document.getElementById("lbTitle");
+const lbCount = document.getElementById("lbCount");
+const lbCap = document.getElementById("lbCap");
+let cur = 0;
+
+function openLb(idx) {
+  cur = (idx + ITEMS.length) % ITEMS.length;
+  const it = ITEMS[cur];
+  lbImg.src = it.src;
+  lbImg.alt = it.title;
+  lbBadge.textContent = it.badge;
+  lbTitle.textContent = it.title;
+  lbCount.textContent = (cur + 1) + " / " + ITEMS.length;
+  lbCap.textContent = it.cap;
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeLb() {
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-lb-index]").forEach(el => {
+  el.addEventListener("click", () => openLb(Number(el.getAttribute("data-lb-index"))));
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(Number(el.getAttribute("data-lb-index"))); }
+  });
+});
+document.getElementById("lbClose").addEventListener("click", closeLb);
+document.getElementById("lbPrev").addEventListener("click", () => openLb(cur - 1));
+document.getElementById("lbNext").addEventListener("click", () => openLb(cur + 1));
+lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  else if (e.key === "ArrowLeft") openLb(cur - 1);
+  else if (e.key === "ArrowRight") openLb(cur + 1);
+});
+
+// Active nav highlight on scroll
+const navLinks = Array.from(document.querySelectorAll('nav.main a[href^="#"]'));
+const sections = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.removeAttribute("aria-current"));
+        const i = sections.indexOf(e.target);
+        if (i > -1) navLinks[i].setAttribute("aria-current", "true");
+      }
+    });
+  }, { rootMargin: "-35% 0px -58% 0px" });
+  sections.forEach(s => s && io.observe(s));
+}
+</script>
+</body>
+</html>
